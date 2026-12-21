@@ -10,7 +10,7 @@
     var seen = new Map();
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); setTimeout(function () { en.target.classList.add("done"); }, 1400); }
       });
     }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
     items.forEach(function (el) {

@@ -12,8 +12,8 @@ a{color:inherit}:focus-visible{outline:3px solid var(--coral);outline-offset:3px
 h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;line-height:1.15}
 
 nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem .5rem;padding:1.2rem 0 .4rem;font:500 1.02rem var(--body)}
-nav a{text-decoration:none;padding:.5rem 1.05rem;border-radius:14px;transition:background .2s}
-nav a:hover,nav a[aria-current]{background:var(--sand)}
+nav a{position:relative;text-decoration:none;padding:.5rem 1.05rem;border-radius:14px}
+nav a[aria-current]{background:var(--sand)}
 nav a[aria-current]{font-weight:700}
 
 section{padding:2.8rem 0 .6rem}
@@ -29,12 +29,12 @@ h2::after{content:"";display:block;width:7rem;height:12px;margin-top:.5rem;backg
 .scrap h1{font-size:clamp(3rem,11vw,5.4rem);letter-spacing:0}
 .tagline{margin:1rem 0 1.7rem;font-size:1.3rem;max-width:26ch}
 .btn{display:inline-block;background:var(--btn);color:var(--btn-fg);font:400 1.25rem var(--display);padding:.8rem 1.7rem;border-radius:999px;text-decoration:none;box-shadow:0 4px 12px rgba(92,56,34,.2);transition:box-shadow .2s,background .2s}
-.btn:hover{box-shadow:0 7px 18px rgba(92,56,34,.3)}
+.btn:hover,.btn:focus-visible{background:var(--ink)}
 .heroArt{position:relative;max-width:22rem;width:100%;justify-self:center}
 .sticker{position:absolute;right:-.8rem;top:-1.4rem;z-index:2;width:6.4rem;height:6.4rem;border-radius:50%;background:var(--sea);color:var(--on-sea);display:grid;place-items:center;text-align:center;font:400 1.2rem/1.1 var(--display);padding:.8rem;box-shadow:var(--shadow),0 0 0 5px var(--bg)}
 
 .polaroid{margin:0;background:var(--surface);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;transition:box-shadow .25s}
-.polaroid:hover{box-shadow:var(--shadow-up)}
+
 .polaroid figcaption{padding:1rem 1.3rem 1.3rem}
 .polaroid b{display:block;font:400 1.4rem var(--display)}
 .polaroid span.m{display:block;margin-top:.45rem;font:500 .98rem var(--body);color:var(--muted)}
@@ -50,7 +50,7 @@ h2::after{content:"";display:block;width:7rem;height:12px;margin-top:.5rem;backg
 .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.5rem}
 .note{display:block;color:var(--ink);text-decoration:none;border-radius:22px;box-shadow:var(--shadow);padding:1.4rem 1.5rem 1.5rem;transition:box-shadow .25s}
 .note:nth-child(4n+1){background:var(--seasoft)}.note:nth-child(4n+2){background:var(--blush)}.note:nth-child(4n+3){background:var(--butter)}.note:nth-child(4n){background:var(--sand)}
-a.note:hover{box-shadow:var(--shadow-up)}
+
 .note b{display:block;font:400 1.5rem var(--display);margin-bottom:.3rem}.note p{margin:0}
 .note cite{display:block;margin-top:.8rem;font:400 1.15rem var(--display);font-style:normal;color:var(--muted)}
 .notes.four{grid-template-columns:repeat(4,1fr);gap:1.2rem}
@@ -79,3 +79,22 @@ body{background:transparent;min-height:100vh}
 .js .reveal.in{opacity:1;translate:0 0;scale:1}
 @keyframes sticker-pop{0%{scale:.3;opacity:0}70%{scale:1.12;opacity:1}100%{scale:1;opacity:1}}
 .js .sticker{animation:sticker-pop .6s .8s both cubic-bezier(.3,1.3,.5,1)}
+
+/* Hovers: quiet colour and line changes only, nothing moves, grows or lifts */
+nav a::after{content:"";position:absolute;left:1.05rem;bottom:.15rem;height:12px;width:0;background:var(--wave) repeat-x;transition:width .35s ease}
+nav a:hover::after,nav a:focus-visible::after{width:calc(100% - 2.1rem)}
+a.note b{text-decoration:underline wavy transparent;text-decoration-thickness:2px;text-underline-offset:.3em;transition:text-decoration-color .25s}
+a.note:hover b,a.note:focus-visible b{text-decoration-color:var(--coral)}
+footer a{text-decoration-thickness:1px;text-underline-offset:.25em;transition:text-decoration-color .2s,text-decoration-thickness .2s}
+footer a:hover,footer a:focus-visible{text-decoration-color:var(--coral);text-decoration-thickness:3px}
+
+/* Hover grow: a small, smooth zoom in place, no sideways movement or tilting */
+@media (prefers-reduced-motion:no-preference){
+.btn{transition:scale .25s ease,box-shadow .2s,background .2s}
+nav a{transition:scale .25s ease}
+.note,.polaroid{transition:scale .25s ease,box-shadow .25s}
+.js .reveal.done{transition:scale .25s ease,box-shadow .25s,background .2s;--d:0ms}
+.btn:hover,.btn:focus-visible{scale:1.06}
+nav a:hover,nav a:focus-visible{scale:1.08}
+.note:hover,.polaroid:hover,.js .reveal.done:hover{scale:1.04}
+}

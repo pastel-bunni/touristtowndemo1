@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Chewy&family=Quicksand:wght@500..700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Chewy&family=Quicksand:wght@500..700&display=swap");
 @font-face{font-family:"CoffeCake";src:url("CoffeCake.woff2") format("woff2"),url("CoffeCake.ttf") format("truetype"),url("CoffeCake.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
 :root{--bg:#fbf1e4;--surface:#fffaf2;--ink:#47302a;--muted:#7a6457;--sea:#3d7d8a;--on-sea:#fff;--btn:#b9482a;--btn-fg:#fff;--gold:#e3b04b;--on-gold:#3a2a08;--seasoft:#d9ebe9;--blush:#f6d6cd;--butter:#f7e3a8;--sand:#f3e1c3;--hero1:#f8dcae;--hero2:#f2a77f;--hero-ink:#47302a;--coral:#e07a5f;--shadow:0 8px 24px rgba(92,56,34,.13);--shadow-up:0 12px 30px rgba(92,56,34,.2);--display:"CoffeCake","Chewy","Trebuchet MS",system-ui,sans-serif;--body:"Quicksand","Nunito","Trebuchet MS",system-ui,sans-serif;
 --wave:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='12'%3E%3Cpath d='M0 6Q9 0 18 6T36 6' fill='none' stroke='%23e07a5f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
@@ -31,7 +31,7 @@ h2::after{content:"";display:block;width:7rem;height:12px;margin-top:.5rem;backg
 .btn{display:inline-block;background:var(--btn);color:var(--btn-fg);font:400 1.25rem var(--display);padding:.8rem 1.7rem;border-radius:999px;text-decoration:none;box-shadow:0 4px 12px rgba(92,56,34,.2);transition:box-shadow .2s,background .2s}
 .btn:hover,.btn:focus-visible{background:var(--ink)}
 .heroArt{position:relative;max-width:22rem;width:100%;justify-self:center}
-.sticker{position:absolute;right:-.8rem;top:-1.4rem;z-index:2;width:6.4rem;height:6.4rem;border-radius:50%;background:var(--sea);color:var(--on-sea);display:grid;place-items:center;text-align:center;font:400 1.2rem/1.1 var(--display);padding:.8rem;box-shadow:var(--shadow),0 0 0 5px var(--bg)}
+.sticker{position:absolute;right:-.8rem;top:-1.4rem;z-index:2;width:6.4rem;height:6.4rem;border-radius:50%;background:var(--sea);color:var(--on-sea);display:grid;place-items:center;text-align:center;font:600 1.55rem/1 "Caveat",cursive;padding:.8rem;box-shadow:var(--shadow),0 0 0 5px var(--bg)}
 
 .polaroid{margin:0;background:var(--surface);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;transition:box-shadow .25s}
 
